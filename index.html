@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Spider‑Verse Challenge | 30 Questions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Bangers&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c15;
+      font-family: 'Inter', sans-serif;
+      color: #f0f3fa;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Dark web pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 15% 30%, rgba(220, 60, 60, 0.12) 1.2px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .web-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" opacity="0.08"><path fill="none" stroke="%23c24141" stroke-width="1.2" d="M0,0 L800,600 M800,0 L0,600 M400,0 L400,600 M0,300 L800,300 M200,0 L200,600 M600,0 L600,600 M0,200 L800,400 M0,400 L800,200"/><circle cx="400" cy="300" r="48" stroke="%23c24141" fill="none" stroke-dasharray="3 6"/><path d="M400 252 L422 222 L400 202 L378 222 Z" fill="%23b33" opacity="0.4"/></svg>');
+      background-repeat: repeat;
+      background-size: 130px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 24px 28px 70px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .spider-icon {
+      font-size: 52px;
+      filter: drop-shadow(0 0 8px #e34234);
+      animation: pulseGlow 2.2s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 2px #e34234; transform: scale(0.98);}
+      100% { text-shadow: 0 0 14px #e34234; transform: scale(1.02);}
+    }
+    h1 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(46px, 7vw, 80px);
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #E75A5A, #F5B042, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 10px 0;
+    }
+    .sub {
+      background: rgba(15, 20, 30, 0.85);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 6px 26px;
+      border-radius: 60px;
+      font-weight: 500;
+      border-left: 3px solid #e34234;
+      border-right: 3px solid #f5a623;
+      font-size: 14px;
+      color: #cdd9ff;
+    }
+
+    .nav-stats {
+      background: rgba(10, 14, 23, 0.85);
+      backdrop-filter: blur(14px);
+      border-radius: 70px;
+      padding: 12px 24px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid #e3423480;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .score-area {
+      background: #1e1b2e;
+      padding: 7px 20px;
+      border-radius: 40px;
+      font-weight: 800;
+      color: #ffc285;
+      font-size: 1rem;
+      border-left: 2px solid #e34234;
+    }
+    .sound-btn {
+      background: #141824;
+      border: 1.2px solid #e65c4f;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+      color: #f0e6d0;
+    }
+    .sound-btn:hover { background: #e34234; color: white; border-color: white; }
+    .num-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+      max-height: 120px;
+      overflow-y: auto;
+      padding: 5px;
+    }
+    .num-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1f2332;
+      border: 1px solid #c25040;
+      font-weight: 800;
+      font-size: 18px;
+      color: #e6d5b8;
+      transition: 0.2s;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+    .num-btn.active {
+      background: #e34234;
+      color: white;
+      border-color: #ffb347;
+      box-shadow: 0 0 0 3px #f5a62380;
+    }
+    .num-btn.solved {
+      background: #2b7a3e;
+      color: white;
+      border-color: #a0d6a4;
+    }
+    .num-btn:active { transform: scale(0.92);}
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 32px;
+      margin-top: 16px;
+    }
+    .card-wrapper {
+      perspective: 1500px;
+      cursor: pointer;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      transition: transform 0.7s cubic-bezier(0.2, 0.85, 0.4, 1);
+      transform-style: preserve-3d;
+      border-radius: 32px;
+    }
+    .card-wrapper.flipped .flip-card {
+      transform: rotateY(180deg);
+    }
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 32px;
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.6);
+    }
+    .front {
+      background: linear-gradient(145deg, #121624, #0e111b);
+      border: 1.8px solid #e34234b3;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .front-emoji {
+      font-size: 58px;
+      filter: drop-shadow(0 2px 12px #e34234);
+    }
+    .front-question-text {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #f2e8cf;
+      background: rgba(0,0,0,0.5);
+      padding: 14px 12px;
+      border-radius: 36px;
+      width: 100%;
+      overflow-y: auto;
+      max-height: 200px;
+    }
+    .front-hint {
+      font-size: 12px;
+      color: #c0a97a;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+    .back {
+      background: #10131f;
+      border: 1.8px solid #f5a623;
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .back-question {
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 18px;
+      color: #ffefcf;
+      border-left: 4px solid #e34234;
+      padding-left: 12px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+    .opt-card {
+      background: #191e2c;
+      border-radius: 60px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.2s;
+      cursor: pointer;
+      border: 1px solid #3e3a55;
+      color: #eef2ff;
+    }
+    .opt-card:hover {
+      background: #2a2f42;
+      transform: translateX(6px);
+      border-color: #e34234;
+    }
+    .opt-letter {
+      background: #292e44;
+      width: 28px;
+      height: 28px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #f5bc70;
+    }
+    .selected-opt {
+      background: #1f4a6e;
+      border-color: #f5a623;
+      box-shadow: 0 0 0 2px #e34234;
+    }
+    .opt-correct-highlight {
+      background: #1f5e2e !important;
+      border-color: #7bdf7b !important;
+      box-shadow: 0 0 0 2px #4caf50;
+    }
+    .opt-wrong-highlight {
+      background: #63212e !important;
+      border-color: #ff6b6b !important;
+      text-decoration: line-through;
+    }
+    .feedback-line {
+      font-size: 12px;
+      margin-top: 12px;
+      padding: 8px;
+      border-radius: 24px;
+      background: #0d0f1a;
+      display: none;
+      border-left: 3px solid #e34234;
+    }
+    .spider-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2100;
+      font-size: 24px;
+      animation: spiderDash 0.9s ease-out forwards;
+    }
+    @keyframes spiderDash {
+      0% { transform: scale(0.3) translate(0, 0); opacity: 1; }
+      100% { transform: scale(1.5) translate(var(--dx, 40px), var(--dy, -60px)); opacity: 0; }
+    }
+    .to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #e34234;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: bold;
+      box-shadow: 0 0 16px #e34234, 0 4px 12px black;
+      cursor: pointer;
+      z-index: 99;
+      transition: 0.2s;
+      border: none;
+      color: #ffeedd;
+      font-family: monospace;
+    }
+    .to-top:hover {
+      transform: scale(1.07);
+      background: #ff5a4a;
+      box-shadow: 0 0 24px #ff5a4a;
+    }
+    @media (max-width: 700px) {
+      .cards-grid { gap: 24px; }
+      .flip-card { height: 460px; }
+      .front-question-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="web-overlay"></div>
+<div class="container">
+  <div class="hero">
+    <div class="spider-icon">🕷️🕸️🕷️</div>
+    <h1>SPIDER‑VERSE CHALLENGE</h1>
+    <div class="sub">⚡ 30 questions · flip · choose · prove your power ⚡</div>
+  </div>
+
+  <div class="nav-stats">
+    <div class="score-area" id="scoreDisplay">🕸️ SCORE: 0 / 30</div>
+    <div class="num-buttons" id="navButtons"></div>
+    <button class="sound-btn" id="soundToggleBtn">🔊 SOUND ON</button>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid"></div>
+  <button class="to-top" id="backToTopBtn" aria-label="back to top">⬆️</button>
+</div>
+
+<script>
+  // ---------- SPIDER-MAN QUIZ (30 questions, A2-B1) ----------
+  // Original 20 + 10 new questions about Spider-Man lore, villains, suits, etc.
+  const QUIZ_DATA = [
+    { q: "What is the name of the main character who becomes Spider-Man?", opts: ["Harry Osborn", "Peter Parker", "Flash Thompson", "Norman Osborn"], correct: "Peter Parker" },
+    { q: "Who does Peter Parker live with at the beginning of the movie?", opts: ["His aunt and uncle", "His parents", "His best friend", "His grandmother"], correct: "His aunt and uncle" },
+    { q: "What is Peter’s hobby outside of school?", opts: ["Playing football", "Taking photographs", "Singing in a band", "Cooking"], correct: "Taking photographs" },
+    { q: "Where is Peter bitten by a special spider?", opts: ["In his school library", "At a science exhibition", "Inside his bedroom", "On a subway train"], correct: "At a science exhibition" },
+    { q: "After the spider bite, what changes in Peter’s body?", opts: ["He gets very sick", "He grows taller", "He becomes strong and fast", "He forgets his friends"], correct: "He becomes strong and fast" },
+    { q: "What can Peter do after the spider bite that is unusual?", opts: ["Fly like a bird", "Turn invisible", "Climb walls", "Breathe underwater"], correct: "Climb walls" },
+    { q: "What does Peter shoot from his wrists as Spider-Man?", opts: ["Fire", "Water", "Ropes", "Webs"], correct: "Webs" },
+    { q: "Who is Peter’s best friend?", opts: ["Flash Thompson", "Norman Osborn", "Harry Osborn", "Uncle Ben"], correct: "Harry Osborn" },
+    { q: "What is the name of the girl Peter likes?", opts: ["Liz", "Gwen", "Betty", "Mary Jane"], correct: "Mary Jane" },
+    { q: "What job does Peter take to earn money?", opts: ["A pizza delivery driver", "A photographer for a newspaper", "A teacher at school", "A scientist in a lab"], correct: "A photographer for a newspaper" },
+    { q: "Who becomes the villain called the Green Goblin?", opts: ["Harry Osborn", "Norman Osborn", "Otto Octavius", "Eddie Brock"], correct: "Norman Osborn" },
+    { q: "What does the Green Goblin use to fly?", opts: ["A jet pack", "A glider", "A helicopter", "A motorcycle"], correct: "A glider" },
+    { q: "What happens to Uncle Ben during the movie?", opts: ["He gets lost", "He goes on vacation", "He is hurt by a criminal", "He wins the lottery"], correct: "He is hurt by a criminal" },
+    { q: "Why does Peter feel responsible for Uncle Ben’s death?", opts: ["He was driving the car", "He did not stop the criminal earlier", "He gave the criminal money", "He forgot to lock the door"], correct: "He did not stop the criminal earlier" },
+    { q: "What important lesson does Uncle Ben teach Peter?", opts: ["'Money is everything'", "'With great power comes great responsibility'", "'Always listen to your friends'", "'Fighting is never the answer'"], correct: "'With great power comes great responsibility'" },
+    { q: "What happens at the Thanksgiving dinner in the movie?", opts: ["Peter’s aunt gets sick", "Norman Osborn discovers Peter is Spider-Man", "Mary Jane leaves the house", "Harry gives Peter a new camera"], correct: "Norman Osborn discovers Peter is Spider-Man" },
+    { q: "Who saves Mary Jane from the Green Goblin at the end?", opts: ["Harry Osborn", "The police", "Spider-Man", "Aunt May"], correct: "Spider-Man" },
+    { q: "How does Peter finally defeat the Green Goblin?", opts: ["He shoots webs at him", "He tricks him with a bomb", "He calls the army", "He runs away"], correct: "He tricks him with a bomb" },
+    { q: "At the end of the movie, does Mary Jane know Peter is Spider-Man?", opts: ["Yes, she finds out", "No, Peter does not tell her", "Yes, Peter tells her at school", "No, but Harry tells her"], correct: "Yes, she finds out" },
+    { q: "What does Peter choose at the very end of the movie?", opts: ["To give up being Spider-Man", "To be with Mary Jane", "To be Spider-Man but stay alone", "To leave New York forever"], correct: "To be Spider-Man but stay alone" },
+    // ----- NEW 10 QUESTIONS -----
+    { q: "Who created the artificial web fluid that Spider-Man uses?", opts: ["Tony Stark", "Peter Parker himself", "Norman Osborn", "Dr. Connors"], correct: "Peter Parker himself" },
+    { q: "What is the name of the newspaper that Peter works for as a photographer?", opts: ["The Daily Bugle", "The Daily Planet", "The Gotham Gazette", "The New York Chronicle"], correct: "The Daily Bugle" },
+    { q: "Who is the main villain in 'Spider-Man: No Way Home' that knows Peter's identity?", opts: ["Electro", "Green Goblin (Norman)", "Doc Ock", "All of them"], correct: "All of them" },
+    { q: "What color is Spider-Man's stealth suit (from 'Far From Home')?", opts: ["Black", "Red and blue", "White and black", "Silver"], correct: "Black" },
+    { q: "Which villain has mechanical tentacles attached to his body?", opts: ["Vulture", "Shocker", "Doctor Octopus", "Mysterio"], correct: "Doctor Octopus" },
+    { q: "Who played Spider-Man in 'Spider-Man: Into the Spider-Verse' (voice)?", opts: ["Tom Holland", "Tobey Maguire", "Shameik Moore", "Andrew Garfield"], correct: "Shameik Moore" },
+    { q: "What is the name of Peter Parker's high school?", opts: ["Midtown School of Science and Technology", "Brooklyn Visions Academy", "Empire State High", "Queens Academy"], correct: "Midtown School of Science and Technology" },
+    { q: "Who is the symbiote that bonds with Eddie Brock to become a villain?", opts: ["Carnage", "Venom", "Riot", "Scream"], correct: "Venom" },
+    { q: "What event does Peter try to stop the Vulture from robbing in 'Homecoming'?", opts: ["A bank", "A Stark cargo plane", "A school", "The Avengers tower"], correct: "A Stark cargo plane" },
+    { q: "Which actress plays MJ (Michelle Jones) in the MCU Spider-Man films?", opts: ["Emma Stone", "Kirsten Dunst", "Zendaya", "Laura Harrier"], correct: "Zendaya" }
+  ];
+
+  let cardStates = [];
+  let totalScore = 0;
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  const grid = document.getElementById("cardsGrid");
+  const navContainer = document.getElementById("navButtons");
+  const scoreSpan = document.getElementById("scoreDisplay");
+  const soundBtn = document.getElementById("soundToggleBtn");
+  const backTop = document.getElementById("backToTopBtn");
+
+  function initAudio() { if (!audioCtx && soundEnabled) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+  function playTone(freq, type, dur, vol = 0.07) {
+    if (!soundEnabled) return;
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.frequency.value = freq;
+      osc.type = type || "sine";
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch(e) {}
+  }
+  function playCorrect() { playTone(523, "sine", 0.12); setTimeout(()=>playTone(659, "sine", 0.14), 100); setTimeout(()=>playTone(784, "sine", 0.18), 210); }
+  function playWrong() { playTone(220, "sawtooth", 0.2); setTimeout(()=>playTone(185, "sawtooth", 0.18), 140); }
+  function playFlipSound() { playTone(390, "sine", 0.06, 0.05); }
+
+  function burstSpiders(x, y) {
+    for (let i=0; i<14; i++) {
+      const spider = document.createElement("div");
+      spider.className = "spider-burst";
+      spider.textContent = ["🕷️","🕸️","🕷️","🕷️","🕸️"][Math.floor(Math.random()*5)];
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 50 + Math.random() * 90;
+      const dx = Math.cos(angle) * dist * (Math.random() > 0.5 ? 1 : -1);
+      const dy = Math.sin(angle) * dist * (Math.random() > 0.5 ? 1 : -1) - 40;
+      spider.style.setProperty('--dx', dx + 'px');
+      spider.style.setProperty('--dy', dy + 'px');
+      spider.style.left = (x - 15) + Math.random() * 30 + "px";
+      spider.style.top = (y - 15) + Math.random() * 30 + "px";
+      document.body.appendChild(spider);
+      setTimeout(() => spider.remove(), 900);
+    }
+  }
+
+  function updateGlobalScore() {
+    scoreSpan.innerHTML = `🕸️ SCORE: ${totalScore} / ${QUIZ_DATA.length}`;
+    for (let i = 0; i < QUIZ_DATA.length; i++) {
+      const btn = document.getElementById(`navBtn_${i}`);
+      if (btn && cardStates[i]?.solved) btn.classList.add("solved");
+      else if (btn) btn.classList.remove("solved");
+    }
+  }
+
+  function evaluateImmediate(cardIdx, selectedText, optionElement) {
+    const state = cardStates[cardIdx];
+    if (state.answered) return;
+    const questionObj = QUIZ_DATA[cardIdx];
+    const isCorrect = (selectedText === questionObj.correct);
+    const cardWrap = document.getElementById(`cardWrap_${cardIdx}`);
+    const backDiv = cardWrap?.querySelector('.back');
+    const allOpts = backDiv?.querySelectorAll('.opt-card');
+    const feedbackDiv = backDiv?.querySelector('.feedback-line');
+
+    if (isCorrect) {
+      playCorrect();
+      state.solved = true;
+      state.answered = true;
+      totalScore++;
+      updateGlobalScore();
+      if (feedbackDiv) {
+        feedbackDiv.style.display = "block";
+        feedbackDiv.innerHTML = "✅ <strong>SPIDER‑SENSE!</strong> Perfect answer! +1 🕷️";
+        feedbackDiv.style.background = "#153728";
+        feedbackDiv.style.borderLeftColor = "#7fff7f";
+      }
+      allOpts.forEach(opt => {
+        const optText = opt.querySelector('span:last-child')?.innerText;
+        if (optText === questionObj.correct) {
+          opt.classList.add("opt-correct-highlight");
+        }
+        opt.style.pointerEvents = "none";
+      });
+      const rect = cardWrap.getBoundingClientRect();
+      burstSpiders(rect.left + rect.width/2, rect.top + rect.height/2);
+    } else {
+      playWrong();
+      state.answered = true;
+      if (feedbackDiv) {
+        feedbackDiv.style.display = "block";
+        feedbackDiv.innerHTML = `❌ <strong>WRONG!</strong> The correct answer is: <span style="color:#f7b05e;">${questionObj.correct}</span>. Keep training, hero!`;
+        feedbackDiv.style.background = "#2e1922";
+      }
+      allOpts.forEach(opt => {
+        const optText = opt.querySelector('span:last-child')?.innerText;
+        if (optText === selectedText) {
+          opt.classList.add("opt-wrong-highlight");
+        }
+        if (optText === questionObj.correct) {
+          opt.classList.add("opt-correct-highlight");
+        }
+        opt.style.pointerEvents = "none";
+      });
+    }
+    updateGlobalScore();
+  }
+
+  function bindCardInteractions(cardIdx) {
+    const cardWrap = document.getElementById(`cardWrap_${cardIdx}`);
+    if (!cardWrap) return;
+    const backDiv = cardWrap.querySelector('.back');
+    const optionDivs = backDiv?.querySelectorAll('.opt-card');
+    if (!optionDivs) return;
+    optionDivs.forEach(opt => {
+      opt.removeEventListener('click', opt._handler);
+      const handler = (e) => {
+        e.stopPropagation();
+        if (cardStates[cardIdx].answered) {
+          const fbDiv = backDiv?.querySelector('.feedback-line');
+          if(fbDiv && fbDiv.style.display !== 'block') {
+            fbDiv.style.display = 'block';
+            fbDiv.innerHTML = "⚠️ You already answered this question! Move to next challenge.";
+            setTimeout(()=>{ if(!cardStates[cardIdx].answered) fbDiv.style.display='none'; else setTimeout(()=> fbDiv.style.display='none', 1200); }, 1200);
+          }
+          playWrong();
+          return;
+        }
+        playFlipSound();
+        optionDivs.forEach(o => o.classList.remove("selected-opt"));
+        opt.classList.add("selected-opt");
+        const selectedText = opt.querySelector('span:last-child')?.innerText;
+        evaluateImmediate(cardIdx, selectedText, opt);
+      };
+      opt.addEventListener('click', handler);
+      opt._handler = handler;
+    });
+  }
+
+  function buildAllCards() {
+    grid.innerHTML = "";
+    cardStates = [];
+    for (let i = 0; i < QUIZ_DATA.length; i++) {
+      const qItem = QUIZ_DATA[i];
+      cardStates.push({ solved: false, answered: false, idx: i });
+      const letters = ["A", "B", "C", "D"];
+      const optionsHtml = qItem.opts.map((opt, idx) => `
+        <div class="opt-card">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </div>
+      `).join('');
+
+      const cardHtml = `
+        <div class="card-wrapper" id="cardWrap_${i}" data-idx="${i}">
+          <div class="flip-card">
+            <div class="front">
+              <div class="front-emoji">🕷️🕸️</div>
+              <div class="front-question-text">${escapeHtml(qItem.q)}</div>
+              <div class="front-hint">✦ tap to reveal choices ✦</div>
+            </div>
+            <div class="back">
+              <div class="back-question">📖 ${escapeHtml(qItem.q)}</div>
+              <div class="options-list">
+                ${optionsHtml}
+              </div>
+              <div class="feedback-line"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.insertAdjacentHTML('beforeend', cardHtml);
+    }
+
+    for (let i = 0; i < QUIZ_DATA.length; i++) {
+      const wrap = document.getElementById(`cardWrap_${i}`);
+      const frontDiv = wrap?.querySelector('.front');
+      frontDiv?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!wrap.classList.contains('flipped')) {
+          playFlipSound();
+          wrap.classList.add('flipped');
+        }
+      });
+      bindCardInteractions(i);
+    }
+  }
+
+  function buildNavigation() {
+    navContainer.innerHTML = "";
+    for (let i = 0; i < QUIZ_DATA.length; i++) {
+      const btn = document.createElement("button");
+      btn.textContent = i + 1;
+      btn.classList.add("num-btn");
+      btn.id = `navBtn_${i}`;
+      btn.addEventListener("click", () => {
+        playFlipSound();
+        const target = document.getElementById(`cardWrap_${i}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          setTimeout(() => btn.classList.remove('active'), 700);
+          if (!target.classList.contains('flipped')) {
+            target.classList.add('flipped');
+          }
+        }
+      });
+      navContainer.appendChild(btn);
+    }
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m){
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  backTop.addEventListener("click", () => {
+    playFlipSound();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  soundBtn.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundBtn.textContent = soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+    if (soundEnabled && !audioCtx) initAudio();
+    playTone(600, "sine", 0.08);
+  });
+
+  function init() {
+    buildAllCards();
+    buildNavigation();
+    updateGlobalScore();
+    initAudio();
+  }
+  init();
+</script>
+</body>
+</html>
